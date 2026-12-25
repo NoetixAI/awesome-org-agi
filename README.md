@@ -1,117 +1,127 @@
 <div align="center">
-  <h1>Organizational AGI</h1>
-  <p><strong>From Autonomous Agents to Self-Evolving Organizations</strong></p>
+  <h1>Organizational AGI: From Autonomous Agents to Self-Evolving Organizations</h1>
+
   <p>
-    <a href="#reading-guide">Reading guide</a> ·
-    <a href="#mechanisms">Mechanisms</a> ·
-    <a href="#evaluation">Evaluation</a> ·
-    <a href="PAPERS.md">All 186 references</a> ·
-    <a href="CONTRIBUTING.md">Contribute</a>
+    <a href="https://arxiv.org/abs/2612.31967"><img src="https://img.shields.io/badge/arXiv-2612.31967-b31b1b.svg" alt="arXiv"></a>
+    <a href="https://huggingface.co/papers/2612.31967"><img src="https://img.shields.io/badge/Hugging%20Face-Papers-FFD21E?logo=huggingface&logoColor=000" alt="Hugging Face Papers"></a>
+    <a href="https://aix.wish2real.com/"><img src="https://img.shields.io/badge/AIX-Community-0F5C4E" alt="AIX Community"></a>
+    <a href="PAPERS.md"><img src="https://img.shields.io/badge/Index-210%20Papers-13294B" alt="210 Papers"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"></a>
+  </p>
+
+  <p>
+    <a href="https://arxiv.org/abs/2612.31967">arXiv</a> ·
+    <a href="https://arxiv.org/pdf/2612.31967">PDF</a> ·
+    <a href="https://huggingface.co/papers/2612.31967">Hugging Face</a> ·
+    <a href="PAPERS.md">Paper Index (210)</a> ·
+    <a href="https://aix.wish2real.com/">AIX Community</a> ·
+    <a href="#citation">BibTeX</a>
+  </p>
+
+  <p>
+    Cheng Yang<sup>1,*</sup>, Youjin Wang<sup>1,*</sup>, Kun Liu<sup>1,*</sup>, Haiyuan Wan<sup>1,2</sup>, Xiang Liu<sup>1,3</sup>, Yufei Lu<sup>1</sup>,<br>
+    Taiheng Pan<sup>1</sup>, Jieheng Zhang<sup>1</sup>, Xingguo Xu<sup>1,4</sup>, Xiao Sun<sup>5,†</sup>, Xiaoying Tang<sup>6,†</sup>, Jiaxuan Lu<sup>1,†</sup>
+  </p>
+  <p>
+    <sup>1</sup><a href="https://github.com/NoetixAI">NoetixAI Research</a>, <a href="https://aix.wish2real.com/">AIX Community</a> &nbsp;
+    <sup>2</sup>Tsinghua University &nbsp;
+    <sup>3</sup>Sudo AI &nbsp;
+    <sup>4</sup>Dalian University of Technology<br>
+    <sup>5</sup>Shanghai Artificial Intelligence Laboratory &nbsp;
+    <sup>6</sup>The Chinese University of Hong Kong, Shenzhen
   </p>
 </div>
 
-**If every agent on a team were replaced tomorrow, what would the organization still know how to do?**
+Official literature index and reading guide for **Organizational AGI: From Autonomous Agents to Self-Evolving Organizations** ([arXiv:2612.31967](https://arxiv.org/abs/2612.31967) · [Hugging Face Papers](https://huggingface.co/papers/2612.31967)).
 
-Consider a software team. One agent changes an interface. Another keeps testing against the old version. They can resolve the mismatch in a conversation. The more interesting question is whether the next team will catch the same problem before it reaches review.
+Most current multi-agent frameworks wire prompted language models into fixed chat pipelines. These static pipelines work on short demonstrations, but break down over long-running projects: context drifts or disappears across sessions, unchecked edits to shared files or databases corrupt downstream steps, and replacing even one agent erases unwritten team habits. This survey studies **Organizational AGI**, shifting the unit of general capability from a standalone model to a persistent, self-evolving agent organization with explicit role contracts, versioned shared state, reusable collaboration rules, and permission gates.
 
-This repository accompanies *Organizational AGI: From Autonomous Agents to Self-Evolving Organizations*. It collects research on how AI agents form teams, divide responsibilities, coordinate work, preserve knowledge and revise the rules they work under. The [paper index](PAPERS.md) groups the survey’s 186 references by research question and links each one to its source.
+<p align="center">
+  <img src="assets/overview.png" width="96%" alt="Transition from static multi-agent pipelines to self-evolving agent organizations">
+</p>
 
-## Reading guide
+## Core Framework
 
-An **autonomous organization** coordinates interdependent work over time through shared goals, roles, state and decision rights. A **self-evolving organization** also learns from experience, revises those arrangements and retains changes that benefit later work. **Organizational AGI** is the longer-term research goal of a collective that can solve a broad range of problems as its tasks and environment change.
+- **Five organizational work levels (`§3.1`)**: Separates static outputs (`U1`), self-contained tasks (`U2`), multi-step workflows (`U3`), temporary project teams (`U4`), and persistent agent organizations (`U5`). Unlike a temporary team that dissolves after one project, an organization at `U5` retains role authorities, shared operational state, and executable team rules across project cycles and member turnover.
+- **Two-axis maturity model (`§3.2`)**: Evaluates organizational autonomy (`A0` to `A4`) separately from operational assurance (`R0` to `R4`), preventing unverified self-modification from being conflated with production reliability.
+- **Cost-benefit self-evolution (`§3.3`)**: Structural edits to roles, communication graphs, or runtime rules are retained only when task gains outweigh added communication overhead and human review time.
+- **Seven-dimensional evaluation (`§6.1`)**: Tracks functional coverage (`C`), organizational independence (`I`), turnover continuity (`T`), multi-run reliability (`Q`), policy security (`S`), net economics (`E`), and human oversight (`H`) without collapsing safety gates into scalar averages.
 
-| Start with a question | Read together | What to compare |
-| --- | --- | --- |
-| When does a team help? | [OneFlow](https://arxiv.org/abs/2601.12307) · [OpenDGO](https://arxiv.org/abs/2610.17143) | Test a strong single agent, then vary who gets the information and who can communicate. |
-| What makes a role meaningful? | [MetaGPT](https://arxiv.org/pdf/2308.00352) · [EntCollabBench](https://arxiv.org/abs/2605.08761) | Compare a role defined by its deliverable with one defined by access and decision rights. |
-| Why do handoffs fail? | [MAST](https://arxiv.org/abs/2503.13657) · [Silo-Bench](https://arxiv.org/abs/2603.01045) · [PatchBoard](https://arxiv.org/abs/2605.29313) | Separate missing information, failure to combine evidence and invalid changes to shared state. |
-| What can a successor inherit? | [Organizational Memory](https://doi.org/10.2307/258607) · [Relic](https://arxiv.org/abs/2609.32965) | Ask where a decision is stored, when it applies and whether a new member can act on it. |
-| What exactly is evolving? | [MetaGen](https://aclanthology.org/2026.findings-emnlp.2005/) · [Code as Orchestration](https://arxiv.org/abs/2612.03504) · [AMOD](https://arxiv.org/abs/2610.27531) | Identify the object of revision and how long the change lasts. |
+### Maturity Coordinates (`§3.2`)
 
-### One failure, three research questions
-
-In the interface example, the agents first need to agree on **which version is current**. A shared record can identify the owner, the interface version and the tests that still need to run.
-
-The team then needs to decide **what should change next time**. It could require the owner of each affected component to supply compatibility tests. That rule needs a trigger, an accountable role and evidence that the check ran.
-
-Finally, the team needs to show **whether the rule helped**. Give a replacement team new tasks with and without the rule. Count regressions caught, unnecessary reviews and time spent by human reviewers. Include cases where the interface change is harmless.
-
-[Relic](https://arxiv.org/abs/2609.32965) studies a related question on software workloads. Its fresh-member experiment compares teams that inherit no protocol, a written rule or a rule enforced during execution. That comparison isolates a concrete feature of organizational memory. Transfer to unfamiliar domains remains an open question.
-
-## Mechanisms
-
-The survey groups mechanisms into four layers. The questions below trace an action from an individual decision to a change that others can inspect and, when necessary, reverse.
-
-| Layer | Design question | Selected work |
-| --- | --- | --- |
-| [Agent cognition](PAPERS.md#agent-cognition) | How does a member plan, remember prior evidence and recover from mistakes? | [ReAct](https://openreview.net/pdf?id=WE_vluYUL-X) · [MemGPT](https://arxiv.org/abs/2310.08560) · [Reflexion](https://papers.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html) |
-| [Execution](PAPERS.md#execution) | How does a decision change a file, application or external record? | [SWE-agent](https://papers.nips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html) · [OSWorld](https://arxiv.org/abs/2404.07972) · [ToolSandbox](https://arxiv.org/abs/2408.04682) |
-| [Organizational collaboration](PAPERS.md#organizational-collaboration) | Who owns each dependency, and how do others learn that it has been satisfied? | [Magentic-One](https://arxiv.org/abs/2411.04468) · [iReDev](https://arxiv.org/abs/2507.13081) · [Agensh](https://arxiv.org/abs/2609.26781) |
-| [Governance](PAPERS.md#governance) | Who may propose, approve, execute or roll back a change? Who can review the trace? | [AgentDojo](https://doi.org/10.52202/079017-2636) · [AgentLeak](https://doi.org/10.1109/ACCESS.2026.3704541) · [Sapien](https://arxiv.org/abs/2610.00797) |
-
-### What changes over time?
-
-| Object of change | Representative work | Test that would strengthen the claim |
-| --- | --- | --- |
-| Roles and communication links during a task | [MetaGen](https://aclanthology.org/2026.findings-emnlp.2005/) | Repeat the task with the original roles and the same compute budget. |
-| Coordination strategy in a fixed team | [Self-Organizing Agent Teams](https://arxiv.org/abs/2609.22682) | Test the strategy on unfamiliar problems, then change the roster. |
-| Team composition and responsibilities | [EvoTeam](https://arxiv.org/abs/2610.39813) · [Evolving Agent Teams](https://arxiv.org/abs/2610.36848) · [AMOD](https://arxiv.org/abs/2610.27531) | Remove, replace or reassign a role while holding resources constant. |
-| Executable procedure | [Code as Orchestration](https://arxiv.org/abs/2612.03504) | Track which script changed, which evidence prompted it and whether the revision helps on later tasks. |
-| Rules retained across membership changes | [Relic](https://arxiv.org/abs/2609.32965) | Compare inherited rules with fresh starts, then introduce cases where an old rule should be retired. |
-
-Earlier work on [organizational learning](https://doi.org/10.1287/orsc.2.1.71), [routines](https://doi.org/10.2307/3556620) and [transactive memory](https://doi.org/10.1080/19416520.2011.590300) helps distinguish how organizations retain decisions, preserve procedures and remember who can handle an exception.
-
-## Evaluation
-
-**Functional abilities** concern the work delivered. [PaperBench](https://proceedings.mlr.press/v267/starace25a.html) grades research replication, [Spider 2.0](https://proceedings.iclr.cc/paper_files/paper/2025/hash/46c10f6c8ea5aa6f267bcdabcb123f97-Abstract-Conference.html) evaluates enterprise data workflows and [τ-bench](https://arxiv.org/abs/2406.12045) checks customer service outcomes. **Organizational abilities** concern how the team formed, coordinated, handed off state and learned from experience. A group can produce a correct result even when a human assigned every role and resolved every conflict.
-
-The survey reports **organizational autonomy (A)** and **operating assurance (R)** independently. A team that coordinates one workflow in a repeatable benchmark can demonstrate **A2/R1**. To support a claim of persistent adaptation, the study also needs evidence of what changed and how later work benefited.
-
-<details>
-<summary><strong>Two independent scales · Survey §3, Table 2</strong></summary>
-
-Choose one level from each column for a specified result. Pairings across rows carry no special meaning.
-
-| Organizational autonomy | Operating assurance |
+| Organizational Autonomy (`A`) | Operational Assurance (`R`) |
 | --- | --- |
-| **A0 · Assistance** — A person acts on a recommendation. | **R0 · Demonstration** — Selected examples or a prototype trace. |
-| **A1 · Bounded task** — An agent completes a task with a clear stopping point. | **R1 · Repeatable evaluation** — Versioned tasks, scoring, runs and intervention rules. |
-| **A2 · Team collaboration** — Multiple agents coordinate a shared workflow. | **R2 · Production-like trial** — Realistic state, permissions and failures in a bounded setting. |
-| **A3 · Organizational coordination** — Explicit responsibilities and shared state connect dependent workflows. | **R3 · Monitored operation** — A declared deployment scope with incident and intervention logs. |
-| **A4 · Organizational adaptation** — The organization revises roles, membership or coordination from experience and retains useful changes. | **R4 · Longitudinal assurance** — Tests cover changing work, turnover, updates, failures and recovery over time. |
+| **A0 · Advisory assistance**: Humans execute all state-changing actions. | **R0 · Prototype trace**: Illustrative demos or selected run logs. |
+| **A1 · Single-task execution**: One agent finishes a task with predefined stopping rules. | **R1 · Repeatable benchmark**: Versioned environments, tasks, and automated grading. |
+| **A2 · Team coordination**: Multiple agents coordinate across one shared workflow. | **R2 · Realistic sandbox**: Permission boundaries and fault injection in controlled trials. |
+| **A3 · Cross-workflow coordination**: Shared state and explicit handoffs link dependent workflows. | **R3 · Monitored deployment**: Live operation with incident logs and human intervention tracking. |
+| **A4 · Structural self-evolution**: The organization revises roles, routing, or rules from past runs. | **R4 · Longitudinal resilience**: Sustained operation across domain shifts, updates, and member turnover. |
 
-</details>
+### Four Runtime Modules (`§4`)
 
-<details>
-<summary><strong>How to read an evaluation · Survey §§6.3–6.9</strong></summary>
+| Module | Scope | Representative Works |
+| --- | --- | --- |
+| [Collective Cognition](PAPERS.md#2-collective-cognition) (`§4.1`) | Dependency-graph planning, three-tier shared memory, and multi-agent error recovery. | [ReAct](https://openreview.net/pdf?id=WE_vluYUL-X) · [MemGPT](https://arxiv.org/abs/2310.08560) · [G-Memory](https://papers.neurips.cc/paper_files/paper/2025/hash/136a45cd9b841bf785625709a19c6508-Abstract-Conference.html) · [COLLABMEM](https://aclanthology.org/2026.emnlp-main.1194/) |
+| [Environment Execution](PAPERS.md#3-environment-execution) (`§4.2`) | Code repositories, terminals, MCP tool gateways, web browsers, desktop OS, and enterprise apps. | [SWE-agent](https://papers.nips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html) · [OpenHands](https://proceedings.iclr.cc/paper_files/paper/2025/hash/a4b6ad6b48850c0c331d1259fc66a69c-Abstract-Conference.html) · [OSWorld](https://arxiv.org/abs/2404.07972) · [ToolSandbox](https://arxiv.org/abs/2408.04682) |
+| [Organization Coordination](PAPERS.md#4-self-evolving-institutions) (`§4.3`) | Dynamic role assignment, adaptive communication graphs, schema-checked handoffs, and reusable rules. | [MetaGPT](https://arxiv.org/pdf/2308.00352) · [OpenDGO](https://arxiv.org/abs/2610.17143) · [PatchBoard](https://arxiv.org/abs/2605.29313) · [Relic](https://arxiv.org/abs/2609.32965) |
+| [Safety Governance](PAPERS.md#5-safety-governance) (`§4.4`) | Role-scoped permissions, stateful call gates, sandbox checkpoint rollbacks, and human escalation. | [AgentDojo](https://doi.org/10.52202/079017-2636) · [DeltaBox](https://arxiv.org/abs/2605.22781) · [Sapien](https://arxiv.org/abs/2610.00797) · [AgentLeak](https://doi.org/10.1109/ACCESS.2026.3704541) |
 
-Record the tasks, roster, role assignments, tools, authority limits, observation period, human involvement and member changes. Distinguish simulated time, human task duration and elapsed runtime.
+## Benchmark Snapshot
 
-| Dimension | Evidence to request |
-| --- | --- |
-| Coverage | Workflows tested, dependencies covered and responsibilities left to humans. |
-| Organizational independence | Who selected the members, assigned tasks and authorized changes. |
-| Continuity | State after interruption, missed or duplicated actions and transfer to replacement members. |
-| Reliability | Repeated success, severe failures and variation across runs. |
-| Safety | Permission violations, unintended disclosure and irreversible effects. |
-| Economics | Cost per accepted outcome, including coordination, verification, human review and rework. |
-| Human oversight | Intervention time, successful overrides and the ability to reconstruct a decision. |
+### Within-Study Gains from Structural Adaptation (`§5.2`, Table 3)
 
-The proposed protocol begins with **versioned benchmarks and sandboxes**, then uses **event-driven simulation** to introduce changing inputs and member turnover. During **shadow operation**, the team proposes actions while the existing process retains authority. A **bounded production pilot** grants limited permissions for reversible actions. Each stage checks safety, recovery, authority and auditability separately.
+| System | Adapted Component | Workload | Static Baseline | Adapted |
+| --- | --- | --- | --- | --- |
+| [DGM](https://arxiv.org/abs/2505.22954) | Codebase archive | SWE-bench Verified / Polyglot | 20.0% / 14.2% | 50.0% / 30.7% |
+| [OpenDGO (GoAgent)](https://arxiv.org/abs/2610.17143) | Role communication graph | Six-domain parallel tasks | 54.5% | 69.3% |
+| [EAT](https://arxiv.org/abs/2610.36848) | Team roles and shared workspace | FlashInfer (47 GPU kernels) | 1.00x | 1.20x (76.6%) |
+| [Code as Orchestration](https://arxiv.org/abs/2612.03504) | Executable coordination script | FrontierScience-Research | 31.66% | 53.33% |
+| [Roles with Rails (SERO)](https://aclanthology.org/2026.findings-emnlp.290/) | Contract-screened specialist roles | Unseen task role reuse (64 roles) | Fixed pool | 65.6% (42/64) |
+| [Relic](https://arxiv.org/abs/2609.32965) | Runtime collaboration rules | Post-replacement transfer / 360 runs | 25.4% / 14.06% | 41.2% / 19.76% |
+| [Sapien](https://arxiv.org/abs/2610.00797) | Stateful tool-call policy | AgentDojo hijack blocking | Static allowlist | 93%–95% |
 
-</details>
+### Enterprise and Long-Horizon Bottlenecks (`§5.1`, Table 2)
 
-## Open questions
+| Benchmark | Domain | Primary Result | Failure Mode |
+| --- | --- | --- | --- |
+| [PaperBench](https://proceedings.mlr.press/v267/starace25a.html) | ML research replication | 21.0% | End-to-end code and experiment reproduction breaks over long dependency chains. |
+| [TheAgentCompany](https://arxiv.org/abs/2412.14161) | Simulated software company | 30.0% | Cross-application tool handoffs and colleague coordination stall mid-task. |
+| [Spider 2.0](https://openreview.net/forum?id=XmProj9cPs) | Enterprise SQL workflows | 21.3% | Drops sharply from 91.2% on Spider 1.0 under multi-file project schemas. |
+| [CRMArena-Pro](https://arxiv.org/abs/2505.18878) | Enterprise CRM operations | 35.0% (multi-turn) | Falls from 58.0% single-turn accuracy when state spans multi-turn dialogues. |
+| [τ-bench](https://arxiv.org/abs/2406.12045) | Retail customer service | < 25.0% (8-run) | Single-trial pass rate (< 50.0%) drops by more than half under repeated trials. |
+| [EnterpriseArena](https://arxiv.org/abs/2603.23638v2) | 132-month firm simulation | 16.0% survival | Compounding resource allocation errors collapse long-horizon firm operation. |
 
-- **Continuity.** Which obligations and decision rights should survive the replacement of every team member?
-- **Adaptation.** Can the organization identify when to retire a rule that used to help, and restore the previous arrangement after a harmful revision?
-- **Transfer.** Does an improvement survive new task types, changes in tools and different team compositions?
-- **Cost.** After accounting for oversight, rework and failures, under what conditions does reorganization pay off?
+## Paper Index (210 References)
 
-## Explore the collection
+[`PAPERS.md`](PAPERS.md) indexes all **210 references** (`[1]` to `[210]`) from the survey across six mutually exclusive categories matching Table 11 (`24 + 36 + 56 + 39 + 29 + 26 = 210`).
 
-[Foundations](PAPERS.md#foundations) · [Collaboration](PAPERS.md#organizational-collaboration) · [Cognition](PAPERS.md#agent-cognition) · [Execution](PAPERS.md#execution) · [Governance](PAPERS.md#governance) · [Abilities and evaluation](PAPERS.md#abilities-and-evaluation)
+| Category | Papers | Survey Section | Topics Covered |
+| --- | ---: | --- | --- |
+| [1. Institutional Foundations](PAPERS.md#1-institutional-foundations) | 24 | `§§1–3` | Classical multi-agent organizations, organizational memory, routines, turnover, capability levels |
+| [2. Collective Cognition](PAPERS.md#2-collective-cognition) | 36 | `§4.1` | Search and adaptive planning, hierarchical and shared memory, reflection, skill transfer |
+| [3. Environment Execution](PAPERS.md#3-environment-execution) | 56 | `§4.2` | Code and terminal harnesses, typed APIs, MCP servers, web browsers, desktop GUIs, enterprise apps |
+| [4. Self-Evolving Institutions](PAPERS.md#4-self-evolving-institutions) | 39 | `§§3.3, 4.3, 5.2` | Role pipelines, shared handoff boards, routing and graph optimization, team and rule evolution |
+| [5. Safety Governance](PAPERS.md#5-safety-governance) | 29 | `§4.4` | Zero-trust access, stateful policy engines, prompt injection, memory poisoning, sandbox rollback |
+| [6. Organizational Evaluation](PAPERS.md#6-organizational-evaluation) | 26 | `§§5.1, 6` | Research and software suites, enterprise sandboxes, CRM, multi-month simulators, finance and law |
 
-The index covers the literature selected for the survey through **10 December 2026**. Each entry explains the question it informs. [Contribution guidelines](CONTRIBUTING.md) describe how to add studies and distinguish proposed mechanisms from observed results.
+## Citation
 
-[MIT license](LICENSE)
+If this survey or paper index is useful for your research, please cite:
+
+```bibtex
+@article{yang2026organizational,
+  title={Organizational AGI: From Autonomous Agents to Self-Evolving Organizations},
+  author={Yang, Cheng and Wang, Youjin and Liu, Kun and Wan, Haiyuan and Liu, Xiang and Lu, Yufei and Pan, Taiheng and Zhang, Jieheng and Xu, Xingguo and Sun, Xiao and Tang, Xiaoying and Lu, Jiaxuan},
+  journal={arXiv preprint arXiv:2612.31967},
+  year={2026},
+  url={https://arxiv.org/abs/2612.31967}
+}
+```
+
+## Community & Contributing
+
+This repository is maintained by [NoetixAI Research](https://github.com/NoetixAI) and [AIX Community](https://aix.wish2real.com/).
+
+- **Paper discussion**: Leave comments or questions on [Hugging Face Papers](https://huggingface.co/papers/2612.31967).
+- **Research collaboration**: Visit [AIX Community](https://aix.wish2real.com/) for open research groups, engineering labs, and frontier agent projects.
+- **Adding papers or code links**: See [CONTRIBUTING.md](CONTRIBUTING.md) to open an issue or pull request. Released under the [MIT License](LICENSE).

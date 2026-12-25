@@ -1,31 +1,22 @@
-# Contributing to Organizational AGI
+# Contributing
 
-We welcome primary research, benchmarks and tools that clarify how groups of agents organize, operate and change over time. Work on management, organizational learning and human teams is useful when it motivates a specific question about agent organizations.
+Pull requests adding new papers, benchmarks, or open-source implementations on multi-agent organizations, shared memory, coordination protocols, and safety governance are welcome.
 
-## Choose a section
+## Adding a Paper to `PAPERS.md`
 
-Use the [paper index](PAPERS.md) to find the closest research question. Give a work one primary home. If it belongs in another discussion, link to that entry or cite the same primary source in the reading guide.
+1. Pick the single closest subsection in [`PAPERS.md`](PAPERS.md). Each entry should appear under one primary category.
+2. Follow the existing four-column table format:
 
-For an individual-agent method, identify the organizational dependency it supports. For example, a memory study might test whether an agent can correct stale information before passing it to a colleague. State whether the study actually tests the handoff.
+| Ref. | Year | Paper | Summary |
+| ---: | ---: | --- | --- |
+| - | 2026 | [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657) | Classifies failure modes across system design, inter-agent coordination, and verification. [Code](https://github.com/multi-agent-systems-failure-taxonomy/MAST) |
 
-## Add a source
+3. Keep `Ref.` numbers `1` through `210` fixed to match the December 2026 bibliography of [arXiv:2612.31967](https://arxiv.org/abs/2612.31967). Use `-` in the `Ref.` column for newly added works.
+4. Link the official proceedings, DOI, specification, or arXiv page, and append `[Code](https://github.com/...)` at the end of the summary when an official repository exists.
+5. Keep the summary factual and concise (one sentence stating what the system builds or measures).
 
-Use the existing table format. Link the full paper title to the proceedings, publisher, DOI, official specification or arXiv record. Use the year of that version. In the final column, give one short sentence about what the work introduces or tests. Add an official code or data link when available.
+## Pull Request Checklist
 
-| Ref. | Year | Source | Research focus |
-| --- | --- | --- | --- |
-| — | 2025 | [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657) | Classifies failures in system design, coordination and verification. |
-
-Reference numbers belong to the indexed survey edition. Keep them stable and use a dash for new additions until a new edition assigns numbers. Check for earlier versions under other titles and identifiers before adding a row.
-
-## Describe the evidence
-
-- Distinguish a proposal, a controlled experiment, a simulation and monitored use.
-- Name the unit of evaluation. A single output, a coordinated workflow and a persistent organization answer different questions.
-- For an adaptation claim, specify what changed, what the baseline was and whether the study tested later tasks or new members.
-- For a numerical result, include the exact version, task set, metric, baseline and a page, table or figure locator in the pull request.
-- For publication claims, use the official proceedings or publisher record. If only a preprint is available, label it accordingly.
-
-## Before opening a pull request
-
-Check links, the rendered tables and navigation. Briefly explain the research question, the evidence contributed and any remaining limitation. Keep unrelated formatting or metadata changes in separate requests.
+- Check for duplicate entries (including preprints later renamed at a conference or journal).
+- Verify that all external links and Markdown tables render properly.
+- In the pull request description, briefly note why the work fits the target subsection and link any benchmark numbers or code repositories referenced.
