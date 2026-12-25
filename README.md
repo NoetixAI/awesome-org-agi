@@ -4,6 +4,7 @@
   <p>
     <a href="https://arxiv.org/abs/2612.31967"><img src="https://img.shields.io/badge/arXiv-2612.31967-b31b1b.svg" alt="arXiv"></a>
     <a href="https://huggingface.co/papers/2612.31967"><img src="https://img.shields.io/badge/Hugging%20Face-Papers-FFD21E?logo=huggingface&logoColor=000" alt="Hugging Face Papers"></a>
+    <a href="https://noetixai.github.io/awesome-org-agi/assets/Organizational_AGI_HF_Daily_Intro.mp4"><img src="https://img.shields.io/badge/Video-Overview%20(2%3A41)-1f6feb" alt="Video Overview"></a>
     <a href="https://aix.wish2real.com/"><img src="https://img.shields.io/badge/AIX-Community-0F5C4E" alt="AIX Community"></a>
     <a href="PAPERS.md"><img src="https://img.shields.io/badge/Index-210%20Papers-13294B" alt="210 Papers"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"></a>
@@ -13,6 +14,7 @@
     <a href="https://arxiv.org/abs/2612.31967">arXiv</a> ·
     <a href="https://arxiv.org/pdf/2612.31967">PDF</a> ·
     <a href="https://huggingface.co/papers/2612.31967">Hugging Face</a> ·
+    <a href="https://noetixai.github.io/awesome-org-agi/assets/Organizational_AGI_HF_Daily_Intro.mp4">Video (2:41)</a> ·
     <a href="PAPERS.md">Paper Index (210)</a> ·
     <a href="https://aix.wish2real.com/">AIX Community</a> ·
     <a href="#citation">BibTeX</a>
@@ -35,6 +37,15 @@
 Official literature index and reading guide for **Organizational AGI: From Autonomous Agents to Self-Evolving Organizations** ([arXiv:2612.31967](https://arxiv.org/abs/2612.31967) · [Hugging Face Papers](https://huggingface.co/papers/2612.31967)).
 
 Most current multi-agent frameworks wire prompted language models into fixed chat pipelines. These static pipelines work on short demonstrations, but break down over long-running projects: context drifts or disappears across sessions, unchecked edits to shared files or databases corrupt downstream steps, and replacing even one agent erases unwritten team habits. This survey studies **Organizational AGI**, shifting the unit of general capability from a standalone model to a persistent, self-evolving agent organization with explicit role contracts, versioned shared state, reusable collaboration rules, and permission gates.
+
+<div align="center">
+  <a href="https://noetixai.github.io/awesome-org-agi/assets/Organizational_AGI_HF_Daily_Intro.mp4">
+    <img src="assets/video_poster.png" width="88%" alt="Watch the Organizational AGI video overview (2:41)">
+  </a>
+  <p>
+    <sub>2:41 video overview · <a href="https://noetixai.github.io/awesome-org-agi/assets/Organizational_AGI_HF_Daily_Intro.mp4">Play in browser</a> · <a href="assets/Organizational_AGI_HF_Daily_Intro.mp4">MP4 in repository</a></sub>
+  </p>
+</div>
 
 <p align="center">
   <img src="assets/overview.png" width="96%" alt="Transition from static multi-agent pipelines to self-evolving agent organizations">
