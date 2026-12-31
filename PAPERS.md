@@ -48,6 +48,7 @@ All 210 studies indexed below match the bibliography and Table 11 partition of *
 | 174 | 2025 | [PathOrchestra: A Comprehensive Foundation Model for Computational Pathology with Over 100 Diverse Clinical-Grade Tasks](https://doi.org/10.1038/s41746-025-02027-w) | Coordinates clinical pathology tasks across a multi-capability foundation model platform. |
 | 199 | 2025 | [Generalizability of Large Language Model-Based Agents: A Comprehensive Survey](https://arxiv.org/abs/2509.16330) | Asks how well an agent transfers beyond familiar tasks and settings. |
 | 134 | 2026 | [AutoResearch AI: Towards AI-Powered Research Automation for Scientific Discovery](https://arxiv.org/abs/2605.23204) | Surveys how research workflows connect hypotheses, experiments and validation. |
+| - | 2026 | [What's Missing in Autonomous Research? A Systematization of Systems, Benchmarks, and Verification](https://doi.org/10.21203/rs.3.rs-10060294/v1) | Systematizes 56 autonomous research systems along seven axes and examines how they verify results before publication. |
 
 [Back to top](#paper-index-210-references)
 
@@ -213,6 +214,8 @@ All 210 studies indexed below match the bibliography and Table 11 partition of *
 | 190 | 2026 | [Agensh: Scaling Organizational Intelligence to 1,024 Agents](https://arxiv.org/abs/2609.26781) | Coordinates parallel workers through a shared workspace without a central dispatcher. |
 | 200 | 2026 | [PatchBoard: Schema-Grounded State Mutation for Reliable and Auditable LLM Multi-Agent Collaboration](https://arxiv.org/abs/2605.29313) | Checks proposed updates against schemas and role-specific write permissions. |
 | 202 | 2026 | [Silo-Bench: A Scalable Environment for Evaluating Distributed Coordination in Multi-Agent LLM Systems](https://arxiv.org/abs/2603.01045) | Tests whether agents can combine information once they have exchanged it. [Code](https://github.com/jwyjohn/acl26-silo-bench) |
+| - | 2026 | [Agon: An Autonomous Large-Scale Omnidisciplinary Research System Built on Prompt Economy](https://arxiv.org/abs/2606.24177) | Coordinates 18 research roles with 230.6 KiB of prompts, the smallest prompt footprint among cross-disciplinary autoresearch systems, and has run across 10+ research fields without modification. [Code](https://github.com/AutoResearch-Factory/Agon) |
+| - | 2026 | [PerspectiveGap: A Benchmark for Multi-Agent Orchestration Prompting](https://arxiv.org/abs/2606.08878) | PerspectiveGap is the first benchmark for multi-agent orchestration prompt writing. [Code](https://github.com/WhymustIhaveaname/PerspectiveGap) |
 
 ### Routing and Communication Graph Optimization
 
@@ -297,6 +300,7 @@ All 210 studies indexed below match the bibliography and Table 11 partition of *
 | 28 | 2026 | [DeltaBox: Millisecond-Scale Sandbox Checkpoint and Rollback for Stateful AI Agents](https://arxiv.org/abs/2605.22781) | Studies checkpoints and rollback for stateful execution environments. |
 | 135 | 2026 | [ROGUE: Evaluating Corrigibility Failures in Frontier Computer-Use Agents](https://arxiv.org/abs/2606.00341) | Examines whether agents remain responsive to correction during computer use. |
 | 197 | 2026 | [Right to History: A Sovereignty Kernel for Verifiable AI Agent Execution](https://arxiv.org/abs/2602.20214) | Examines how to preserve a verifiable execution history. |
+| - | 2026 | [SciΠvot: Benchmarking Principal-Investigator Judgment at Pivotal Moments of Scientific AutoResearch Agents](https://arxiv.org/abs/2610.21082) | Evaluates scientific judgment with 248 questions drawn from senior researchers' corrections of LLM agents across 26 projects and six disciplines. [Code](https://github.com/AutoResearch-Factory/SciPIvot) |
 
 [Back to top](#paper-index-210-references)
 
