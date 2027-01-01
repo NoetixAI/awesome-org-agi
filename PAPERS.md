@@ -93,6 +93,7 @@ All 210 studies indexed below match the bibliography and Table 11 partition of *
 | 163 | 2026 | [COLLABMEM: A Diagnostic Benchmark for Collaborative Memory Operations in Multi-Agent LLM Systems](https://aclanthology.org/2026.emnlp-main.1194/) | Benchmarks shared memory reads, conflict resolution, and cross-agent updates. |
 | 172 | 2026 | [MemGym: a Long-Horizon Memory Environment for LLM Agents](https://arxiv.org/abs/2605.20833) | Examines long-horizon memory under repeated interactions and changing state. |
 | 188 | 2026 | [Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents](https://arxiv.org/abs/2601.01885) | Makes memory management an explicit set of agent actions. |
+| - | 2026 | [Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction](https://arxiv.org/abs/2611.10439) | Distills user-agent trajectories into lessons and assigns each to a user-agent pair, user, agent, or global scope by whom it benefits and what it may disclose. |
 
 ### Reflection and Skill Transfer
 
